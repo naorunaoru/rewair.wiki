@@ -20,19 +20,6 @@ for commands and coverage.
 
 ## Open issues
 
-### Intermittent F103 sensor stream
-
-After reset, the F103 sometimes emits `REDY` and `TEST` but never begins its
-`SENS` stream. The behavior varies across boots and has not been tied to a
-specific firmware change.
-
-Rewair records USART parity, framing, noise, and overrun errors, but no
-wire-level capture has yet established whether the missing data originates on
-the F103 or is lost in the F411/WICED UART path. The next useful experiment is
-a two-direction 115200 8N1 capture of F411 `PA2`/`PA3`, ideally with `PB12`
-sensor reset as a timing channel. Compare the capture with Rewair's framed
-UART logs; [UART Protocol](UART-Protocol) documents the format.
-
 ### Bluetooth mutations
 
 Bluetooth exposes four read-only operations. Join, settings, reset, and other
