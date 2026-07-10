@@ -24,13 +24,19 @@ workflow does not require the debug UART.
 
 Do this **before flashing anything**. Rewair does not distribute the stock
 firmware. Without a dump from your own device, you cannot restore it to stock.
+The stock system needs both F411 internal flash and the external SPI flash.
+
+Download and extract a bundle from the
+[Releases page](https://github.com/naorunaoru/rewair/releases), but do not flash
+it yet. Use its SPI-flash loader for the backup:
 
 ```sh
-tools/recovery/backup_stock_f411.zsh ../dumps/my-element-stock-f411.bin
+STUB_IMAGE=/path/to/rewair-sflash-loader.bin \
+  tools/recovery/backup_stock_emw3165.zsh ../dumps/my-element-stock
 ```
 
-Keep the resulting file somewhere safe, preferably in two places. The script
-also prints a SHA-256 checksum you can save with it.
+The command creates one backup directory containing both flash images and
+prints their SHA-256 checksums. Keep that directory somewhere safe.
 
 ## Install a precompiled release
 

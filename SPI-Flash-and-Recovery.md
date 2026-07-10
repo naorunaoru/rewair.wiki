@@ -49,13 +49,15 @@ This route is compiled only when `REWAIR_API_CORS_DEV` is enabled.
 
 ## Recovery
 
-Recovery requires the stock-firmware dump created from your own device before
-its first experimental flash. Rewair does not distribute a stock image. If you
-did not make that backup, these tools cannot restore the device to stock.
+Recovery requires both stock images created from your own device before its
+first experimental flash: F411 internal flash and the complete external SPI
+flash. The stock firmware will not operate with the internal image alone.
+Rewair does not distribute either image.
 
 Use your dump with the scripts in
 [`tools/recovery`](https://github.com/naorunaoru/rewair/tree/main/tools/recovery).
-The recovery guide includes full-flash and boot-sector-only restore variants.
+The recovery guide restores both memories and also documents lower-level
+helpers for targeted recovery.
 
 Normal Rewair flashing preserves DCT. Only use the default DCT asset when you
 intend to erase the saved configuration, and never reuse its generated MAC
