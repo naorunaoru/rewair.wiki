@@ -9,7 +9,7 @@ EMW3165; both STM32F103s keep their stock firmware.
 | Device | Role |
 | --- | --- |
 | **STM32F103VET6** | Sensor-board controller. Reads the T6703 CO₂, GP2Y10 dust, QS-01 VOC, and SHT30 temperature/humidity sensors. This is the F103 that communicates with Rewair. |
-| **STM32F103RBT6** | Front-panel controller. Drives the display and reads the panel's luminance sensor. |
+| **STM32F103RBT6** | Display-board controller. Drives the LED matrix; the luminance sensor is also located on this board. |
 | **STM32F411 in the MXCHIP EMW3165** | Runs Rewair, Broadcom Wi-Fi, the web UI/API, MQTT, OTA, and the bridges to the original hardware. |
 | **TI CC2540 in the Glead ZYM-BI201** | Provides Bluetooth through a transparent UART/GATT bridge. |
 
@@ -17,7 +17,7 @@ The EMW3165 also carries a Macronix MX25L1606E 2 MiB SPI flash used for WLAN
 assets, OTA staging, and rollback.
 
 In the sections below, **sensor-board F103** means the STM32F103VET6. The
-front-panel STM32F103RBT6 is a separate controller and is not the endpoint of
+display-board STM32F103RBT6 is a separate controller and is not the endpoint of
 the Rewair USART2 link.
 
 ## F411 ↔ sensor-board F103
