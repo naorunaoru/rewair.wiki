@@ -7,9 +7,9 @@ Wi-Fi setup, MQTT/Home Assistant integration, and firmware updates.
 
 ## Guides
 
-- [Getting Started](Getting-Started) — hardware, installation, and first boot
+- [Getting Started](Getting-Started) — installation and first boot
 - [Building and Flashing](Building-and-Flashing) — toolchain, source builds, and SWD flashing
-- [Architecture](Architecture) — repository layout and firmware modules
+- [Hardware Architecture](Hardware-Architecture) — the device's main components
 - [Web UI and API](Web-UI-and-API) — embedded UI, development preview, and HTTP routes
 - [Networking and MQTT](Networking-and-MQTT) — setup AP, saved networks, and Home Assistant
 - [SPI Flash and Recovery](SPI-Flash-and-Recovery) — flash map, provisioning, and stock recovery

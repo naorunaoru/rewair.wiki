@@ -1,23 +1,18 @@
 # Getting Started
 
-## Hardware overview
+## What you need
 
-An original Awair Element contains:
+- An original Awair Element
+- A CMSIS-DAP probe, such as a Raspberry Pi Pico running picoprobe
+- Access to the test points on the back of the EMW3165 module
 
-- STM32F103VET6 sensor-board controller
-- STM32F103RBT6 front-panel controller
-- Glead ZYM-BI201 Bluetooth 4.0 module based on the TI CC2540
-- MXCHIP EMW3165 Wi-Fi module containing the STM32F411 and Broadcom radio
-- Telaire T6703, Sharp GP2Y10, FIS QS-01, and SHT30 sensors
-- Macronix MX25L1606E 2 MiB SPI flash on the EMW3165 board
+The probe is required for the initial installation and low-level recovery.
+For a closer look at the device itself, see [Hardware Architecture](Hardware-Architecture).
 
-Rewair replaces firmware on the EMW3165. A CMSIS-DAP probe is required for
-the initial installation and for low-level recovery.
+## Connect the probe
 
-## Required connections
-
-Wire a CMSIS-DAP probe, such as a Raspberry Pi Pico running picoprobe, to the
-test points on the opposite side of the EMW3165 module:
+Connect the probe to the test points on the opposite side of the EMW3165
+module:
 
 - `TP80` / `TP81`: SWD, required for flashing and recovery
 - `TP103` / `TP104`: debug UART, optional
