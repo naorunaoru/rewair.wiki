@@ -21,7 +21,7 @@ WICED platform:
 
 The web UI is linked into STM32 internal flash and does not occupy external
 SPI flash. The exact OTA layout and rollback rules are in the
-[OTA design note](https://github.com/naorunaoru/rewair/blob/main/docs/ota.md).
+[Firmware Updates](Firmware-Updates).
 
 ## Direct provisioning
 

@@ -8,5 +8,14 @@
 - [Networking and MQTT](Networking-and-MQTT)
 - [SPI Flash and Recovery](SPI-Flash-and-Recovery)
 - [Development and Testing](Development-and-Testing)
+- [Project Status](Project-Status)
+
+## Technical notes
+
+- [Firmware Updates](Firmware-Updates)
+- [Bluetooth Transport](Bluetooth-Transport)
+- [UART Protocol](UART-Protocol)
+- [Radio Platform Notes](Radio-Platform-Notes)
+- [Compatibility Notes](Compatibility-Notes)
 
 [Source repository](https://github.com/naorunaoru/rewair)

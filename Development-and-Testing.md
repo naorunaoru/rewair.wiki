@@ -54,7 +54,4 @@ version string is present in the application binary.
 ## Current bench work
 
 The authoritative list of verified features, open problems, and diagnostic
-procedures is maintained in
-[`docs/status.md`](https://github.com/naorunaoru/rewair/blob/main/docs/status.md).
-Keep implementation-specific results there rather than copying changing bench
-state into the Wiki.
+procedures is maintained in [Project Status](Project-Status).

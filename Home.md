@@ -14,15 +14,14 @@ Wi-Fi setup, MQTT/Home Assistant integration, and firmware updates.
 - [Networking and MQTT](Networking-and-MQTT) — setup AP, saved networks, and Home Assistant
 - [SPI Flash and Recovery](SPI-Flash-and-Recovery) — flash map, provisioning, and stock recovery
 - [Development and Testing](Development-and-Testing) — host tests, smoke tests, and release packaging
+- [Project Status](Project-Status) — verified behavior, open problems, and useful commands
 
-## Implementation notes
+## Technical notes
 
-Some technical documents stay versioned beside the code because they change
-with the firmware implementation:
-
-- [OTA design and rollback](https://github.com/naorunaoru/rewair/blob/main/docs/ota.md)
-- [BI201 and Bluetooth transport](https://github.com/naorunaoru/rewair/blob/main/docs/bi201.md)
-- [Current status and diagnostics](https://github.com/naorunaoru/rewair/blob/main/docs/status.md)
-- [Compatibility notes](https://github.com/naorunaoru/rewair/blob/main/docs/compatibility/README.md)
+- [Firmware Updates](Firmware-Updates)
+- [Bluetooth Transport](Bluetooth-Transport)
+- [UART Protocol](UART-Protocol)
+- [Radio Platform Notes](Radio-Platform-Notes)
+- [Compatibility Notes](Compatibility-Notes)
 
 Return to the [repository](https://github.com/naorunaoru/rewair).

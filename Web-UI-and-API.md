@@ -44,7 +44,7 @@ The same Vite bundle can be hosted on an HTTPS origin and connected through
 Web Bluetooth. The repository's Pages workflow publishes it at
 <https://naorunaoru.github.io/rewair/> when configured to deploy with GitHub
 Actions. Bluetooth access is currently read-only pending authenticated
-sessions; see the [BI201 notes](https://github.com/naorunaoru/rewair/blob/main/docs/bi201.md).
+sessions; see [Bluetooth Transport](Bluetooth-Transport).
 
 ## HTTP API
 
@@ -71,4 +71,4 @@ POST endpoints accept JSON labeled as either `application/json` or
 
 The status, capabilities, scan, and network operations also use the shared API
 core over BLE. Detailed OTA behavior is in the
-[OTA design note](https://github.com/naorunaoru/rewair/blob/main/docs/ota.md).
+[Firmware Updates](Firmware-Updates).
