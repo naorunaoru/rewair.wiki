@@ -2,8 +2,9 @@
 
 ## Hardware mapping
 
-The EMW3165 board uses a Macronix MX25L1606E 2 MiB external SPI flash. Its
-empirically derived SPI1 mapping differs from the reference WICED platform:
+The EMW3165 board uses a Macronix MX25L1606E 2 MiB external SPI flash. The
+EMW3165 datasheet specifies this SPI1 mapping, which differs from the reference
+WICED platform:
 
 | Signal | STM32 pin |
 | --- | --- |
