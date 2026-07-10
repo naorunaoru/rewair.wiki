@@ -60,6 +60,11 @@ and generated `*.rwfs` files are not source artifacts.
 
 ## Flash over SWD
 
+Before running any flash command, complete
+[Step 0 in Getting Started](Getting-Started#step-0-back-up-the-original-firmware)
+and store your stock-firmware dump safely. Rewair does not distribute the stock
+image.
+
 ```sh
 scripts/flash_local_bridge_probe_rs.zsh
 ```

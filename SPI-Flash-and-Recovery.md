@@ -49,10 +49,13 @@ This route is compiled only when `REWAIR_API_CORS_DEV` is enabled.
 
 ## Recovery
 
-If experimental firmware leaves the module unable to boot, use the scripts in
-[`tools/recovery`](https://github.com/naorunaoru/rewair/tree/main/tools/recovery)
-to restore stock F411 firmware. The recovery guide includes the boot-sector-
-only variant and the required images.
+Recovery requires the stock-firmware dump created from your own device before
+its first experimental flash. Rewair does not distribute a stock image. If you
+did not make that backup, these tools cannot restore the device to stock.
+
+Use your dump with the scripts in
+[`tools/recovery`](https://github.com/naorunaoru/rewair/tree/main/tools/recovery).
+The recovery guide includes full-flash and boot-sector-only restore variants.
 
 Normal Rewair flashing preserves DCT. Only use the default DCT asset when you
 intend to erase the saved configuration, and never reuse its generated MAC

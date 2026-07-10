@@ -20,6 +20,18 @@ module:
 Verify the pin direction and voltage before powering the target. The core
 workflow does not require the debug UART.
 
+## Step 0: back up the original firmware
+
+Do this **before flashing anything**. Rewair does not distribute the stock
+firmware. Without a dump from your own device, you cannot restore it to stock.
+
+```sh
+tools/recovery/backup_stock_f411.zsh ../dumps/my-element-stock-f411.bin
+```
+
+Keep the resulting file somewhere safe, preferably in two places. The script
+also prints a SHA-256 checksum you can save with it.
+
 ## Install a precompiled release
 
 Version tags publish complete firmware bundles on the
@@ -52,7 +64,7 @@ Assistant setup.
 
 ## Recovering a device
 
-If an experimental flash no longer boots, use the scripts and instructions in
-[`tools/recovery`](https://github.com/naorunaoru/rewair/tree/main/tools/recovery)
-to restore the stock F411 firmware. Low-level SPI-flash details are covered in
-[SPI Flash and Recovery](SPI-Flash-and-Recovery).
+If an experimental flash no longer boots, use your Step 0 dump with the scripts
+in [`tools/recovery`](https://github.com/naorunaoru/rewair/tree/main/tools/recovery).
+If you skipped Step 0, Rewair cannot supply the missing stock firmware.
+Low-level SPI-flash details are covered in [SPI Flash and Recovery](SPI-Flash-and-Recovery).
