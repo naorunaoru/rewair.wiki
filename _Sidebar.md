@@ -16,6 +16,5 @@
 - [Bluetooth Transport](Bluetooth-Transport)
 - [UART Protocol](UART-Protocol)
 - [Radio Platform Notes](Radio-Platform-Notes)
-- [Compatibility Notes](Compatibility-Notes)
 
 [Source repository](https://github.com/naorunaoru/rewair)

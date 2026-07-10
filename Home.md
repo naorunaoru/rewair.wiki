@@ -22,6 +22,5 @@ Wi-Fi setup, MQTT/Home Assistant integration, and firmware updates.
 - [Bluetooth Transport](Bluetooth-Transport)
 - [UART Protocol](UART-Protocol)
 - [Radio Platform Notes](Radio-Platform-Notes)
-- [Compatibility Notes](Compatibility-Notes)
 
 Return to the [repository](https://github.com/naorunaoru/rewair).
