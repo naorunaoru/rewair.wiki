@@ -1,17 +1,7 @@
 # SPI Flash and Recovery
 
-## Hardware mapping
-
-The EMW3165 board uses a Macronix MX25L1606E 2 MiB external SPI flash. The
-EMW3165 datasheet specifies this SPI1 mapping, which differs from the reference
-WICED platform:
-
-| Signal | STM32 pin |
-| --- | --- |
-| CS, software GPIO | PA15 |
-| MOSI | PA7 |
-| MISO | PB4 |
-| SCK | PB3 |
+The EMW3165 board uses a Macronix MX25L1606E 2 MiB external SPI flash. Its
+physical connection is documented in [Hardware Architecture](Hardware-Architecture).
 
 ## Flash map
 

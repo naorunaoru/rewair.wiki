@@ -1,13 +1,8 @@
 # Bluetooth Transport
 
 The Glead ZYM-BI201 (TI CC2540) is connected directly to the F411. Rewair uses
-it as a transparent UART-to-GATT bridge.
-
-| Signal | F411 pin | BI201 function |
-| --- | --- | --- |
-| F411 TX | `PB6` / USART1 TX | UART RX |
-| F411 RX | `PA10` / USART1 RX | UART TX |
-| Module control | `PB13` | Enable/reset control |
+it as a transparent UART-to-GATT bridge. The physical pinout is documented in
+[Hardware Architecture](Hardware-Architecture).
 
 USART1 runs at 115200 8N1 and is dedicated to the BI201; WICED stdio is
 disabled. On startup Rewair resets the module, sends `AT#RS`, then selects

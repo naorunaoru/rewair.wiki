@@ -8,20 +8,8 @@ checkout by the repository build scripts; see [Building and Flashing](Building-a
 
 The WICED reference platform is a BCM943362WCD4 with an STM32F205. The Awair
 radio module is an EMW3165 with an STM32F411, so Rewair overrides the MCU
-layout, pins, flash handling, and idle behavior.
-
-| Function | STM32F411 pins | Notes |
-| --- | --- | --- |
-| F103 sensor link | `PA2` TX / `PA3` RX | USART2, 115200 8N1 |
-| BI201 Bluetooth | `PB6` TX / `PA10` RX | USART1, 115200 8N1 |
-| F103 reset | `PB12` | Active sequencing is handled by the bridge |
-| SPI-flash CS | `PA15` | Software-controlled, active low |
-| SPI1 | `PB3` SCK / `PB4` MISO / `PA7` MOSI | Mapping from the EMW3165 datasheet |
-
-The SPI pins differ from the WICED reference design. `PA15`, `PB3`, and `PB4`
-also carry full-JTAG functions, but the board uses SWD on `PA13`/`PA14`, so the
-SPI assignment does not block normal debugging. The flash map and tooling are
-documented in [SPI Flash and Recovery](SPI-Flash-and-Recovery).
+layout, UART assignments, SPI pins, flash handling, and idle behavior. The
+complete board interconnect is documented in [Hardware Architecture](Hardware-Architecture).
 
 ## Firmware constraints
 
@@ -36,6 +24,8 @@ documented in [SPI Flash and Recovery](SPI-Flash-and-Recovery).
   tripping the watchdog.
 - USART1 stdio is disabled because the BI201 owns that peripheral. Runtime
   diagnostics use SWD-readable state instead of the old serial console.
+- The F103 link uses USART2 with RTS/CTS. F411 RTS is asserted before the
+  sensor MCU leaves reset so its boot-time output is not blocked.
 
 ## Low-level diagnostics
 
