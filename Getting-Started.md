@@ -5,6 +5,8 @@
 - An original Awair Element
 - A CMSIS-DAP probe, such as a Raspberry Pi Pico running picoprobe
 - Access to the test points on the back of the EMW3165 module
+- [probe-rs](https://probe.rs/docs/getting-started/installation/) and OpenOCD
+  0.12 or newer
 
 The probe is required for the initial installation and low-level recovery.
 For a closer look at the device itself, see [Hardware Architecture](Hardware-Architecture).
@@ -20,15 +22,24 @@ module:
 Verify the pin direction and voltage before powering the target. The core
 workflow does not require the debug UART.
 
+## Get the tools
+
+Clone this repository and enter it:
+
+```sh
+git clone https://github.com/naorunaoru/rewair.git
+cd rewair
+```
+
 ## Step 0: back up the original firmware
 
 Do this **before flashing anything**. Rewair does not distribute the stock
 firmware. Without a dump from your own device, you cannot restore it to stock.
 The stock system needs both F411 internal flash and the external SPI flash.
 
-Download and extract a bundle from the
-[Releases page](https://github.com/naorunaoru/rewair/releases), but do not flash
-it yet. Use its SPI-flash loader for the backup:
+Download `rewair-sflash-loader.bin` from the
+[latest release](https://github.com/naorunaoru/rewair/releases/latest), but do
+not flash anything yet. Use the loader for the backup:
 
 ```sh
 STUB_IMAGE=/path/to/rewair-sflash-loader.bin \
@@ -40,16 +51,29 @@ prints their SHA-256 checksums. Keep that directory somewhere safe.
 
 ## Install a precompiled release
 
-Version tags publish complete firmware bundles on the
-[Releases page](https://github.com/naorunaoru/rewair/releases). A bundle
-contains the STM32 bootloader and application, the external-flash lookup table
-and BCM43362A2 WLAN firmware, the SRAM SPI-flash loader, SHA-256 checksums, and
-`manifest.json`.
+1. From the [latest release](https://github.com/naorunaoru/rewair/releases/latest),
+   download these files into one directory:
 
-The normal installation preserves DCT and saved configuration. The separate
-`rewair-default-dct.bin` recovery asset erases saved configuration and includes
-a build-generated MAC address. Never install one unchanged DCT image on
-multiple devices.
+   - `rewair-bootloader.bin`
+   - `rewair-application.bin`
+   - `rewair-sflash.bin`
+   - `rewair-sflash-loader.bin`
+   - `SHA256SUMS.txt`
+
+2. With the CMSIS-DAP probe still connected, install the release using the
+   Step 0 backup directory:
+
+   ```sh
+   BACKUP_DIR=../dumps/my-element-stock \
+     scripts/install_release.zsh /path/to/downloaded-release-files
+   ```
+
+The installer verifies the downloaded checksums, writes the external SPI-flash
+image, then flashes the bootloader and application. It preserves DCT and saved
+device configuration.
+
+Do not flash `rewair-default-dct.bin` during a normal installation. It erases
+saved configuration and contains a build-generated MAC address.
 
 For a source build and the exact flash commands, continue to
 [Building and Flashing](Building-and-Flashing).
