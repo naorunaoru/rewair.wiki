@@ -15,6 +15,7 @@
 - [Firmware Updates](Firmware-Updates)
 - [Bluetooth Transport](Bluetooth-Transport)
 - [UART Protocol](UART-Protocol)
+- [Stock Firmware Analysis](Stock-Firmware-Analysis)
 - [Radio Platform Notes](Radio-Platform-Notes)
 
 [Source repository](https://github.com/naorunaoru/rewair)

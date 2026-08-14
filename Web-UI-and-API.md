@@ -61,7 +61,7 @@ POST endpoints accept JSON labeled as either `application/json` or
 | `/api/join` | POST | Save and join a Wi-Fi network |
 | `/api/forget` | POST | Remove a saved network |
 | `/api/priority` | POST | Reorder saved-network priority |
-| `/api/settings` | POST | Update device name, units, timezone, or display mode |
+| `/api/settings` | POST | Update device name, units, timezone, display mode, or ambient brightness policy |
 | `/api/mqtt` | GET/POST | Read or update MQTT settings; passwords are never returned |
 | `/api/time` | POST | Set wall-clock time |
 | `/api/disp` | POST | Set the F103 display mode |
@@ -72,3 +72,17 @@ POST endpoints accept JSON labeled as either `application/json` or
 The status, capabilities, scan, and network operations also use the shared API
 core over BLE. Detailed OTA behavior is in the
 [Firmware Updates](Firmware-Updates).
+
+The display's ambient-light policy is returned as `settings.sleep_mode`. Set
+it through `/api/settings` with one of:
+
+```json
+{"sleep_mode":"on"}
+{"sleep_mode":"dim"}
+{"sleep_mode":"sleep"}
+```
+
+`on` is fixed bright, `dim` adapts without blanking, and `sleep` permits the
+F103 to turn the matrix off in darkness. An upgraded installation reports
+`unknown` until the first explicit selection because older Rewair settings did
+not record the independently persisted F103 value.

@@ -1,14 +1,15 @@
 # Hardware Architecture
 
-The Awair Element contains three STM32 microcontrollers plus a separate
-Bluetooth module. Rewair replaces firmware only on the STM32F411 inside the
-EMW3165; both STM32F103s keep their stock firmware.
+The legacy Awair hardware examined by this project contains three STM32
+microcontrollers plus a separate Bluetooth module. Rewair replaces firmware
+only on the STM32F411 inside the EMW3165; both STM32F103s keep their stock
+firmware.
 
 ## Controllers
 
 | Device | Role |
 | --- | --- |
-| **STM32F103VET6** | Sensor-board controller. Reads the T6703 CO₂, GP2Y10 dust, QS-01 VOC, and SHT30 temperature/humidity sensors. This is the F103 that communicates with Rewair. |
+| **STM32F103VET6** | Sensor-board controller. Reads the T6703 CO₂, Sharp GP2Y1023AU0F PWM dust, QS-01 VOC, and SHT30 temperature/humidity sensors. This is the F103 that communicates with Rewair. |
 | **STM32F103RBT6** | Display-board controller. Drives the LED matrix; the luminance sensor is also located on this board. |
 | **STM32F411 in the MXCHIP EMW3165** | Runs Rewair, Broadcom Wi-Fi, the web UI/API, MQTT, OTA, and the bridges to the original hardware. |
 | **TI CC2540 in the Glead ZYM-BI201** | Provides Bluetooth through a transparent UART/GATT bridge. |
@@ -40,6 +41,19 @@ the F411 ready to receive before the F103 begins its boot-time UART traffic.
 
 The frame format and command vocabulary are documented in
 [UART Protocol](UART-Protocol).
+
+### PM2.5 acquisition
+
+The sensor-board F103 measures the GP2Y1023 PWM pulse on `PB0` with one
+microsecond resolution. It maps 1,400--4,900 µs to 0--250 µg/m³ using fixed
+constants, retains a roughly ten-second peak, and later applies a `0.707106781`
+decay between reports. Both the processed `dust` value and the latest PWM width
+as `dust_raw` are included in `SENS`.
+
+The conversion and filter use fixed firmware constants; no PM calibration
+coefficient is loaded. See [Stock Firmware Analysis](Stock-Firmware-Analysis)
+for the conversion, filtering, stock F411 smoothing, and reset/calibration
+audit.
 
 ## F411 ↔ BI201
 
