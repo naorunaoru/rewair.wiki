@@ -1,6 +1,6 @@
 # Rewair Wiki
 
-Rewair is custom firmware for reviving original Awair Element units by
+Rewair is custom firmware for reviving Awair V1 units by
 replacing the firmware on the EMW3165 Wi-Fi module. The firmware keeps the
 original sensor and display electronics in use and adds a local web portal,
 Wi-Fi setup, MQTT/Home Assistant integration, and firmware updates.

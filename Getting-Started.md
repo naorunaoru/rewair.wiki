@@ -2,7 +2,7 @@
 
 ## What you need
 
-- An original Awair Element
+- An Awair V1
 - A CMSIS-DAP probe, such as a Raspberry Pi Pico running picoprobe
 - Access to the test points on the back of the EMW3165 module
 - [probe-rs](https://probe.rs/docs/getting-started/installation/) and OpenOCD
@@ -43,7 +43,7 @@ not flash anything yet. Use the loader for the backup:
 
 ```sh
 STUB_IMAGE=/path/to/rewair-sflash-loader.bin \
-  tools/recovery/backup_stock_emw3165.zsh ../dumps/my-element-stock
+  tools/recovery/backup_stock_emw3165.zsh ../dumps/my-awair-v1-stock
 ```
 
 The command creates one backup directory containing both flash images and
@@ -64,7 +64,7 @@ prints their SHA-256 checksums. Keep that directory somewhere safe.
    Step 0 backup directory:
 
    ```sh
-   BACKUP_DIR=../dumps/my-element-stock \
+   BACKUP_DIR=../dumps/my-awair-v1-stock \
      scripts/install_release.zsh /path/to/downloaded-release-files
    ```
 
