@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1000" height="416" viewBox="15 180 1000 416" role="img" aria-labelledby="title desc">
+  <title id="title">Awair V1 SWD and UART wiring for a Pico running YAPicoprobe</title>
+  <desc id="desc">Component side, power jack down. The corner header provides GND.
+    From top to bottom, TP61 connects to SWCLK, TP60 connects to SWIO (SWDIO),
+    TP104 is F411 UART RX shared with BI201 TX and is left open, and TP103
+    connects to the probe's UART RX.</desc>
+  <defs>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #192e31; }
+      .label { font-size: 18px; font-weight: bold; }
+      .note { font-size: 16px; fill: #3c5556; }
+      .board-text { fill: #edf4ec; font-size: 30px; text-anchor: middle; }
+      .board-small { fill: #d6e4dd; font-size: 26px; text-anchor: middle; }
+      .lead { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .clock { stroke: #87519d; } .data { stroke: #b64c38; } .uart { stroke: #997012; }
+    </style>
+    <g id="hole">
+      <circle r="35" fill="#c3af76"/><circle r="26" fill="#fcfbf7"/>
+    </g>
+    <g id="six-pins">
+      <rect x="-16" y="-18" width="32" height="201" rx="4" fill="#b2ae98"/>
+      <g fill="#645f56" stroke="#dfd8c0" stroke-width="3">
+        <circle cy="0" r="12"/><circle cy="33" r="12"/><circle cy="66" r="12"/>
+        <circle cy="99" r="12"/><circle cy="132" r="12"/><circle cy="165" r="12"/>
+      </g>
+    </g>
+    <pattern id="ic-pins" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect x="1.5" width="5" height="10" fill="#bab8a6"/>
+    </pattern>
+    <g id="side-pins"><rect width="217" height="15" fill="url(#ic-pins)"/></g>
+  </defs>
+
+  <rect x="15" y="180" width="1000" height="416" fill="#fcfbf7"/>
+
+  <!-- Positions follow the 180-degree-rotated component-side photograph. -->
+  <g transform="translate(-7 123) scale(.425)">
+    <path d="M240 222 H477 V184 H1220 V1069 H571 V988 H326 V816 H198 V459 H240 Z"
+          fill="#263e40" stroke="#152b2e" stroke-width="6"/>
+    <rect x="102" y="521" width="96" height="245" fill="#70865d" stroke="#3f5d48" stroke-width="4"/>
+    <use xlink:href="#hole" transform="translate(1182 340)"/>
+    <use xlink:href="#hole" transform="translate(1172 952)"/>
+    <use xlink:href="#hole" transform="translate(372 849)"/>
+    <use xlink:href="#hole" transform="translate(366 456)"/>
+    <path d="M632 1068a36 36 0 1 1 66 0" fill="#c3af76"/>
+    <path d="M643 1071a25 25 0 1 1 44 0" fill="#fcfbf7"/>
+
+    <!-- Corner header and the four separate surface pads. -->
+    <use xlink:href="#six-pins" transform="translate(272 246)"/>
+    <g fill="#dfbd6b" stroke="#f1e0a2" stroke-width="3">
+      <circle cx="322" cy="261" r="14"/><circle cx="322" cy="306" r="14"/>
+      <circle cx="322" cy="354" r="14"/><circle cx="322" cy="400" r="14"/>
+    </g>
+    <rect x="232" y="211" width="119" height="224" fill="none" stroke="#ffd889" stroke-width="6"/>
+
+    <!-- Round metal can, BI201 module, and the visible sensor controller. -->
+    <circle cx="442" cy="329" r="76" fill="#526568" stroke="#a5b6a7" stroke-width="5"/>
+    <circle cx="440" cy="315" r="67" fill="#d0d3bc" stroke="#edf0d9" stroke-width="4"/>
+    <g fill="#394b49">
+      <circle cx="440" cy="282" r="6"/><circle cx="440" cy="343" r="6"/>
+      <circle cx="410" cy="313" r="6"/><circle cx="438" cy="312" r="6"/><circle cx="468" cy="313" r="6"/>
+    </g>
+    <text x="478" y="434" class="board-small">Metal can</text>
+    <g>
+      <rect x="740" y="198" width="196" height="303" rx="6" fill="#487160" stroke="#709181" stroke-width="4"/>
+      <rect x="750" y="281" width="176" height="211" rx="9" fill="#c6cabc" stroke="#e1e3d6" stroke-width="5"/>
+      <rect x="778" y="310" width="121" height="150" rx="2" fill="#e2e2c9"/>
+      <rect x="881" y="203" width="49" height="30" fill="#c5c8b4"/>
+      <text x="838" y="385" text-anchor="middle" font-size="32" font-weight="bold">BI201</text>
+      <text x="838" y="421" text-anchor="middle" font-size="23">Bluetooth</text>
+    </g>
+    <g>
+      <use xlink:href="#side-pins" transform="translate(678 548)"/>
+      <use xlink:href="#side-pins" transform="translate(678 803)"/>
+      <use xlink:href="#side-pins" transform="translate(663 578) rotate(90)"/>
+      <use xlink:href="#side-pins" transform="translate(925 578) rotate(90)"/>
+      <rect x="663" y="564" width="247" height="238" rx="8" fill="#172b2e" stroke="#748887" stroke-width="4"/>
+      <circle cx="887" cy="782" r="6" fill="#667c7c"/>
+      <text x="786" y="666" class="board-text" font-weight="bold">STM32F103</text>
+      <text x="786" y="707" class="board-small">Sensor controller</text>
+    </g>
+    <polygon points="333,560 444,560 467,583 467,688 444,711 333,711 310,688 310,583"
+             fill="#172b2e" stroke="#748887" stroke-width="4"/>
+    <rect x="786" y="926" width="70" height="146" rx="4" fill="#182a2c" stroke="#879491" stroke-width="4"/>
+    <circle cx="821" cy="1023" r="23" fill="#0e2023" stroke="#596c69" stroke-width="5"/>
+    <text x="820" y="905" class="board-text">Power jack</text>
+    <rect x="982" y="960" width="104" height="100" rx="7" fill="#c3c6b3" stroke="#e1dec9" stroke-width="4"/>
+    <circle cx="1034" cy="1009" r="29" fill="#aa9c76" stroke="#e2d7ae" stroke-width="5"/>
+    <text x="1034" y="939" class="board-text">Reset</text>
+  </g>
+
+  <!-- Enlarged corner, in the same orientation as the board. -->
+  <rect x="558" y="229" width="129" height="319" fill="#263e40"/>
+  <rect x="572" y="248" width="39" height="293" rx="4" fill="#b2ae98"/>
+  <g fill="#536060" stroke="#dedac3" stroke-width="3">
+    <circle cx="591" cy="266" r="12"/><circle cx="591" cy="317" r="12"/>
+    <circle cx="591" cy="368" r="12"/><circle cx="591" cy="419" r="12"/>
+    <circle cx="591" cy="470" r="12"/><circle cx="591" cy="521" r="12"/>
+  </g>
+  <g fill="#e4c779" stroke="#ffebae" stroke-width="3">
+    <circle cx="651" cy="300" r="15"/><circle cx="651" cy="368" r="15"/>
+    <circle cx="651" cy="436" r="15"/><circle cx="651" cy="504" r="15"/>
+  </g>
+
+  <g class="label">
+    <text x="709" y="288">TP61</text>
+    <text x="709" y="356">TP60</text>
+    <text x="709" y="432">TP104</text>
+    <text x="709" y="492">TP103</text>
+  </g>
+  <text x="709" y="454" class="note">BI201 TX → F411 RX · leave open</text>
+
+  <path d="M591 266 V240 Q591 232 599 232 H893" stroke="#879696" class="lead"/>
+  <path d="M651 300 H893" class="lead clock"/>
+  <path d="M651 368 H893" class="lead data"/>
+  <path d="M651 504 H893" class="lead uart"/>
+  <g class="label">
+    <text x="906" y="238">GND</text>
+    <text x="906" y="306">SWCLK</text>
+    <text x="906" y="374">SWIO</text>
+    <text x="906" y="510">UART RX</text>
+  </g>
+</svg>

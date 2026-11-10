@@ -2,7 +2,8 @@
 
 ## Prerequisites
 
-- A CMSIS-DAP debug probe connected to the EMW3165 SWD test points
+- A CMSIS-DAP debug probe connected to the EMW3165 as shown in the
+  [board drawing and wiring table](Getting-Started#connect-the-probe)
 - The [WICED SDK fork](https://github.com/kamejoko80/wiced-emw3165) checked out
   beside this repository
 - [probe-rs](https://probe.rs/docs/getting-started/installation/) for firmware
